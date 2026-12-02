@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#128c4a">
-<meta name="description" content="خصم 20% على كل المنتجات، 25% لو قايمة طلبك 1000 ج، 30% لو 2000 ج. التوصيل من 30 ج حسب المنطقة والدفع عند الاستلام.">
+<meta name="description" content="خصم 20% من 1000 ج، و25% من 2000 ج، و30% من 3000 ج. التوصيل من 30 ج حسب المنطقة والدفع عند الاستلام.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="اطلب منتجاتك بخصم يوصل لـ 30%">
@@ -131,7 +131,7 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 <div class="ob" id="ob" hidden><b id="obt"></b><small>موعد التوصيل تقريبي، وبيتأكد معاك على واتساب.</small><div class="obr"><a id="oba" href="#">اسأل عن طلبك</a><button type="button" id="obn">ابدأ طلب جديد</button></div></div>
 <div class="hdr"><div><h1>اطلب منتجاتك مباشرة</h1>
 <p class="sub">اختار الكمية اللي عايزها، وكمّل طلبك على واتساب.</p></div><button type="button" class="thm" id="thm" aria-label="تغيير المظهر">🌓</button></div>
-<div class="info"><div class="tiers"><div class="tier act" id="t20"><b>خصم 20%</b>على كل المنتجات</div><div class="tier" id="t25"><b>خصم 25%</b>لو القايمة 1000 ج</div><div class="tier" id="t30"><b>خصم 30%</b>لو القايمة 2000 ج</div></div>الخصم بيتحسب على إجمالي أسعار القايمة قبل الخصم<br>التوصيل من 30 ج حسب منطقتك داخل القاهرة والجيزة خلال نفس اليوم<br>الدفع عند الاستلام<br>رسوم التوصيل وأي مصاريف إضافية بتظهر قبل تأكيد الطلب. لو مش هتستلم، كلمنا لإلغاء الطلب قبل تجهيز الشحنة.</div>
+<div class="info"><div class="tiers"><div class="tier" id="t20"><b>خصم 20%</b>لو القايمة 1000 ج</div><div class="tier" id="t25"><b>خصم 25%</b>لو القايمة 2000 ج</div><div class="tier" id="t30"><b>خصم 30%</b>لو القايمة 3000 ج</div></div>مفيش خصم على الطلبات الأقل من 1000 ج. الخصم بيتحسب على إجمالي أسعار القايمة قبل الخصم<br>التوصيل من 30 ج حسب منطقتك داخل القاهرة والجيزة خلال نفس اليوم<br>الدفع عند الاستلام<br>رسوم التوصيل وأي مصاريف إضافية بتظهر قبل تأكيد الطلب. لو مش هتستلم، كلمنا لإلغاء الطلب قبل تجهيز الشحنة.</div>
 <div class="shipping-offer" id="shipOffer" hidden></div>
 <div class="fl"><div class="sw"><input id="q" type="search" placeholder="🔍 دوّر على منتج..." autocomplete="off" aria-label="بحث"><button type="button" class="clrq" id="clrq" aria-label="مسح البحث">✕</button></div><div class="chips" id="chips" aria-label="تصفية حسب العلامة التجارية"></div><div class="chips" id="categoryChips" aria-label="تصفية حسب نوع المنتج"></div></div>
 <div class="nr" id="nr" hidden>مفيش منتجات بالاسم ده</div>
@@ -205,7 +205,7 @@ const f=n=>n.toLocaleString("en-US");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ls={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 try{["ord-nm","ord-ph","ord-ad","ord-zn","ord-q","ord-last"].forEach(k=>{const v=localStorage.getItem(k);if(v!==null){if(sessionStorage.getItem(k)===null)sessionStorage.setItem(k,v);localStorage.removeItem(k)}})}catch(e){}
-const rate=L=>L>=2000?.3:L>=1000?.25:.2;
+const rate=L=>L>=3000?.3:L>=2000?.25:L>=1000?.2:0;
 const lt=()=>Object.keys(Q).reduce((t,i)=>t+Q[i]*P[i][2],0);
 const netTotal=(r,items=Q)=>Object.keys(items).reduce((t,i)=>t+items[i]*Math.round(P[i][2]*(1-r)),0);
 const newId=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
@@ -217,7 +217,7 @@ let Q={};
 
 /* ===== رسم القايمة ===== */
 const badge=i=>{const s=stk(i);return s===0?'<span class="bd out">خلص</span>':s!=null&&s<=LOW?'<span class="bd">🔥 بيخلص · باقي '+s+'</span>':""};
-const pt=(i,r)=>{const o=OFF[i],b=o||P[i][2];return(o?"سعر باركفيل ":"")+"<s>"+f(b)+"</s> <b>"+f(Math.round(P[i][2]*(1-r)))+" ج</b>"};
+const pt=(i,r)=>{const o=OFF[i],b=o||P[i][2],price=Math.round(P[i][2]*(1-r));return(o?"سعر باركفيل ":"")+(r>0||o?"<s>"+f(b)+"</s> ":"")+"<b>"+f(price)+" ج</b>"};
 function buildList(){let h="";
 Object.keys(B).forEach(g=>{const b=B[g];
 h+=`<div class="brand"><h2 class="bn" style="background:${b.c}">${b.n}</h2><img src="${b.img}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async" alt="منتجات ${b.n}"></div>`;
@@ -261,16 +261,16 @@ if(threshold>0){const left=Math.max(0,threshold-net),pct=Math.min(100,Math.round
 $("dl").textContent=dv===null?"(+ التوصيل حسب منطقتك)":"(+ "+dv+" ج توصيل)";
 $("tot").textContent=f(net)+" ج";
 P.forEach((p,i)=>{let h=pt(i,r);if(Q[i]){const u=Math.round(p[2]*(1-r));h+='<span class="sub-item">'+Q[i]+" × "+f(u)+" = "+f(Q[i]*u)+" ج</span>"}$("pr"+i).innerHTML=h});
-const nx=L>=2000?0:L>=1000?2000:1000;
-$("nd").textContent=L?"خصمك "+Math.round(r*100)+"%"+(nx?" · زوّد "+f(nx-L)+" ج (بسعر القايمة) ويبقى "+(nx==1000?25:30)+"%":" · أعلى خصم"):"";
-$("pfill").style.width=(L>=2000?100:L>=1000?50+(L-1000)/20:L/20)+"%";
-[["t20",.2],["t25",.25],["t30",.3]].forEach(x=>$(x[0]).classList.toggle("act",Math.abs(r-x[1])<.001));
+const nx=L>=3000?0:L>=2000?3000:L>=1000?2000:1000;
+$("nd").textContent=L?(r?"خصمك "+Math.round(r*100)+"%":"مفيش خصم حاليًا")+(nx?" · زوّد "+f(nx-L)+" ج (بسعر القايمة) ويبقى "+(nx==1000?20:nx==2000?25:30)+"%":" · أعلى خصم"):"";
+$("pfill").style.width=Math.min(100,L/30)+"%";
+const activeTier=L>=3000?"t30":L>=2000?"t25":L>=1000?"t20":"";["t20","t25","t30"].forEach(id=>$(id).classList.toggle("act",id===activeTier));
 $("cc").textContent=n;
 if(!cartOpen())return;
 $("csg").disabled=!ks.length;
 if(!ks.length){$("csl").innerHTML='<div class="empty">السلة فاضية. اختار منتجات من القايمة.</div>';$("cst").innerHTML="";return}
 $("csl").innerHTML=ks.map(i=>{const u=Math.round(P[i][2]*(1-r));return'<div class="ci"><div class="t"><b>'+esc(P[i][1])+'</b><small>'+f(u)+" ج × "+Q[i]+" = "+f(u*Q[i])+' ج</small></div><div class="ct"><button type="button" data-m="'+i+'" aria-label="نقص">−</button><span>'+Q[i]+'</span><button type="button" data-p="'+i+'" aria-label="زوّد">+</button><button type="button" class="dl" data-del="'+i+'" aria-label="شيل">🗑</button></div></div>'}).join("");
-$("cst").innerHTML='<div class="r"><span>بسعر القايمة</span><span>'+f(L)+' ج</span></div><div class="r"><span>الخصم '+Math.round(r*100)+'%</span><span>-'+f(L-net)+' ج</span></div><div class="r"><span>التوصيل</span><span>'+(dv===null?"اختار المنطقة":dv+" ج")+'</span></div><div class="r g"><span>المطلوب عند الاستلام</span><span>'+(dv===null?f(net)+" ج + التوصيل":f(net+dv)+" ج")+'</span></div>'}
+$("cst").innerHTML='<div class="r"><span>بسعر القايمة</span><span>'+f(L)+' ج</span></div><div class="r"><span>الخصم</span><span>'+(r?Math.round(r*100)+'% · -'+f(L-net)+' ج':'لا يوجد')+'</span></div><div class="r"><span>التوصيل</span><span>'+(dv===null?"اختار المنطقة":dv+" ج")+'</span></div><div class="r g"><span>المطلوب عند الاستلام</span><span>'+(dv===null?f(net)+" ج + التوصيل":f(net+dv)+" ج")+'</span></div>'}
 
 /* ===== الأحداث ===== */
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
@@ -317,7 +317,7 @@ catch(error){$("csg").disabled=false;if(error.status===409){try{const c=await fe
 const id=saved?saved.id:"TMP-"+token.slice(0,8).toUpperCase(),feeFinal=saved?saved.fee:dv,netFinal=saved?saved.total:net,listFinal=saved?saved.listTotal:L,discFinal=saved?saved.disc:Math.round(r*100),prices={};
 if(saved)saved.items.forEach(line=>prices[line.i]=line.unit);
 const lines=ks.map(i=>{const unit=prices[i]??Math.round(P[i][2]*(1-r));return"• "+P[i][1]+" × "+Q[i]+" = "+f(Q[i]*unit)+" ج"}).join("\n");
-const m="طلب جديد #"+id+"\n\n"+lines+"\n\nبسعر القايمة: "+f(listFinal)+" ج\nالخصم "+discFinal+"%: -"+f(listFinal-netFinal)+" ج\nثمن المنتجات: "+f(netFinal)+" ج\nالتوصيل: "+feeFinal+" ج\nالمطلوب عند الاستلام: "+f(netFinal+feeFinal)+" ج\n\nالمنطقة: "+zn.t+"\nالاسم: "+nm+"\nالموبايل: "+ph+"\nالعنوان: "+ad+(window.LOC?"\nالموقع على الخريطة: https://maps.google.com/?q="+window.LOC:"")+(nt?"\nملاحظات: "+nt:"")+"\n\nالتوصيل المتوقع: "+(same?"نفس اليوم":"بكرة")+"\nمصدر الطلب: "+ref+(saved?"":"\n\nتنبيه: لم يتم تسجيل الطلب إلكترونيًا.");
+const m="طلب جديد #"+id+"\n\n"+lines+"\n\nبسعر القايمة: "+f(listFinal)+" ج\n"+(discFinal?"الخصم "+discFinal+"%: -"+f(listFinal-netFinal)+" ج":"لا يوجد خصم تحت 1000 ج")+"\nثمن المنتجات: "+f(netFinal)+" ج\nالتوصيل: "+feeFinal+" ج\nالمطلوب عند الاستلام: "+f(netFinal+feeFinal)+" ج\n\nالمنطقة: "+zn.t+"\nالاسم: "+nm+"\nالموبايل: "+ph+"\nالعنوان: "+ad+(window.LOC?"\nالموقع على الخريطة: https://maps.google.com/?q="+window.LOC:"")+(nt?"\nملاحظات: "+nt:"")+"\n\nالتوصيل المتوقع: "+(same?"نفس اليوم":"بكرة")+"\nمصدر الطلب: "+ref+(saved?"":"\n\nتنبيه: لم يتم تسجيل الطلب إلكترونيًا.");
 if(saved){ls.set("ord-last",JSON.stringify({id,t:Date.now(),tel,same,dl:same?new Date(now.getFullYear(),now.getMonth(),now.getDate(),DELIVERY.end).getTime():0}));showOb()}
 location.href="https://wa.me/"+tel+"?text="+encodeURIComponent(m)}
 
@@ -363,7 +363,7 @@ b.disabled=false;b.classList.add("on");b.textContent="✓ تم تحديد موق
 
 /* ===== التوليفات المقترحة (بتتجاهل الأصناف الخالصة) ===== */
 let off=0;
-function sug(more){if(more)off++;const L=lt(),nx=L>=2000?0:L>=1000?2000:1000,o=$("sgo");
+function sug(more){if(more)off++;const L=lt(),nx=L>=3000?0:L>=2000?3000:L>=1000?2000:1000,o=$("sgo");
 if(!nx){o.innerHTML='<div class="sgc">وصلت لأعلى خصم 30% 🎉</div>';return}
 o.innerHTML='<div class="sgc">بندوّر على توليفات...</div>';setTimeout(()=>build(L,nx),30)}
 function build(L,nx){const o=$("sgo"),need=nx-L,found=[],bv={};let cb=null,C=[];
@@ -382,7 +382,7 @@ const m=pick(c=>c.nb>=2);if(m){m.title="توليفة متنوعة من أكتر 
 Object.keys(B).forEach(k=>{if(k===cb||out.length>=4)return;const t=pick(c=>c.nb===1&&c.br[k]);if(t){t.title="توليفة "+B[k].n;out.push(t)}});
 out=out.slice(0,4);
 if(!out.length){o.innerHTML='<div class="sgc">زوّد كميات اللي اخترته أو اختار منتجات أكتر عشان توصل للخصم الأعلى.</div>';return}
-let h='<div class="sgc" style="border:0;background:none;padding:0 2px">محتاج '+f(need)+' ج كمان (بسعر القايمة) عشان خصمك يبقى '+(nx==1000?25:30)+'%. كل منتج مرة واحدة:</div>';
+let h='<div class="sgc" style="border:0;background:none;padding:0 2px">محتاج '+f(need)+' ج كمان (بسعر القايمة) عشان خصمك يبقى '+(nx==1000?20:nx==2000?25:30)+'%. كل منتج مرة واحدة:</div>';
 out.forEach(c=>{const r2=rate(L+c.sum),q2=Object.assign({},Q);c.it.forEach(i=>q2[i]=(q2[i]||0)+1);
 h+='<div class="sgc"><b>'+c.title+'</b><br>'+c.it.map(i=>"• "+esc(P[i][1])+" ("+f(P[i][2])+" ج)").join("<br>")+'<br>الإضافة: '+f(c.sum)+' ج بسعر القايمة · إجمالي طلبك بعد الخصم '+f(netTotal(r2,q2))+' ج<br><button type="button" data-add="'+c.it.join(",")+'">أضِف التوليفة للطلب</button></div>'});
 o.innerHTML=h+'<button type="button" class="sgb0" style="margin-top:8px" data-more="1">🔄 توليفات تانية</button>'}

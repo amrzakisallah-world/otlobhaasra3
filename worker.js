@@ -44,7 +44,7 @@ const J = (value, status = 200) => new Response(JSON.stringify(value), {
 });
 const S = (value, max = 300) => String(value ?? "").trim().slice(0, max);
 const live = status => status === "confirmed" || status === "delivered";
-const rate = list => list >= 2000 ? 30 : list >= 1000 ? 25 : 20;
+const rate = list => list >= 3000 ? 30 : list >= 2000 ? 25 : list >= 1000 ? 20 : 0;
 const unitPrice = (list, discount) => Math.round(list * (1 - discount / 100));
 const unitCost = (cfg, index) => Math.round(cfg.items[index].l * (1 - cfg.disc / 100));
 const normalizePhone = value => S(value, 20).replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632)).replace(/\D/g, "").replace(/^(0020|20)/, "0");
