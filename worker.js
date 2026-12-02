@@ -32,6 +32,7 @@ const SEED = {
   ],
   disc: 40,
   fees: [30, 50, 80],
+  freeShippingThreshold: 1000,
   wa: "201159117447",
   shop: "",
   hist: { rev: 0, cost: 0, n: 0 },
@@ -46,7 +47,12 @@ const live = status => status === "confirmed" || status === "delivered";
 const rate = list => list >= 2000 ? 30 : list >= 1000 ? 25 : 20;
 const unitPrice = (list, discount) => Math.round(list * (1 - discount / 100));
 const unitCost = (cfg, index) => Math.round(cfg.items[index].l * (1 - cfg.disc / 100));
-const cfgFor = async env => (await env.DB.get("cfg", "json")) || structuredClone(SEED);
+const normalizePhone = value => S(value, 20).replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632)).replace(/\D/g, "").replace(/^(0020|20)/, "0");
+const cfgFor = async env => {
+  const cfg = (await env.DB.get("cfg", "json")) || structuredClone(SEED);
+  cfg.freeShippingThreshold = cfg.freeShippingThreshold == null ? 1000 : Math.max(0, Number(cfg.freeShippingThreshold) || 0);
+  return cfg;
+};
 const orderPut = order => ({ key: order.k, value: JSON.stringify(order), metadata: { t: order.t, s: order.status, n: order.name, tot: order.total, id: order.id, cost: order.cost || 0, expiresAt: order.expiresAt || 0 } });
 const expiryKey = (time, token) => `expiry:${String(time).padStart(16, "0")}:${token}`;
 const saveOrder = async (env, order) => env.DB.put(order.k, JSON.stringify(order), { metadata: orderPut(order).metadata });
@@ -80,7 +86,21 @@ async function handleApi(request, env) {
 
   if (path === "/api/config" && method === "GET") {
     const cfg = await cfgFor(env);
-    return J({ stock: cfg.items.map(item => item.q), price: cfg.items.map(item => item.l), fees: cfg.fees, wa: cfg.wa });
+    return J({ stock: cfg.items.map(item => item.q), price: cfg.items.map(item => item.l), fees: cfg.fees, wa: cfg.wa, freeShippingThreshold: cfg.freeShippingThreshold });
+  }
+
+  if (path === "/api/track" && method === "POST") {
+    const ip = request.headers.get("cf-connecting-ip") || "unknown";
+    const bucket = Math.floor(Date.now() / 900000);
+    if (!await rateLimit(env, `rl:track:${ip}:${bucket}`, 10)) return J({ e: "rate_limited" }, 429);
+    const body = await readBody(request);
+    const id = S(body?.id, 32).toUpperCase();
+    const phone = normalizePhone(body?.phone);
+    if (!/^HS-\d{6}-(?:[A-F0-9]{8}|[A-F0-9]{32})$/.test(id) || !phoneOk(phone)) return J({ e: "not_found" }, 404);
+    const key = await env.DB.get(`idx:id:${id}`);
+    const order = key?.startsWith("o:") ? await env.DB.get(key, "json") : null;
+    if (!order || normalizePhone(order.phone) !== phone) return J({ e: "not_found" }, 404);
+    return J({ id: order.id, status: order.status, createdAt: order.t, zone: order.zone });
   }
 
   if (path === "/api/order" && method === "POST") {
@@ -97,7 +117,7 @@ async function handleApi(request, env) {
     const cfg = await cfgFor(env);
     const zoneIndex = Number(body.zone);
     if (!Number.isInteger(zoneIndex) || zoneIndex < 0 || zoneIndex >= cfg.fees.length) return J({ e: "bad_zone" }, 400);
-    const normalizedPhone = S(body.phone, 20).replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632)).replace(/\D/g, "").replace(/^(0020|20)/, "0");
+    const normalizedPhone = normalizePhone(body.phone);
     const name = S(body.name, 80);
     const address = S(body.addr, 300);
     if (name.length < 2 || !phoneOk(normalizedPhone) || address.length < 3) return J({ e: "bad_customer" }, 400);
@@ -119,7 +139,7 @@ async function handleApi(request, env) {
     const items = [...quantities].map(([index, quantity]) => [index, quantity, cfg.items[index].l]);
     const listTotal = items.reduce((sum, [, quantity, list]) => sum + quantity * list, 0);
     const discount = rate(listTotal);
-    const id = `HS-${new Date().toISOString().slice(2, 10).replaceAll("-", "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+    const id = `HS-${new Date().toISOString().slice(2, 10).replaceAll("-", "")}-${crypto.randomUUID().replaceAll("-", "").toUpperCase()}`;
     const order = {
       k: `o:${token}`, id, t: Date.now(), items, extra: [], disc: discount,
       total: 0, listTotal, fee: cfg.fees[zoneIndex], zone: ["قريبة", "متوسطة", "بعيدة"][zoneIndex],
@@ -129,8 +149,9 @@ async function handleApi(request, env) {
     order.expiresAt = Date.now() + 30 * 60 * 1000;
     order.expiryKey = expiryKey(order.expiresAt, token);
     order.total = orderTotal(order);
+    if (cfg.freeShippingThreshold > 0 && order.total >= cfg.freeShippingThreshold) order.fee = 0;
     for (const [index, quantity] of quantities) if (cfg.items[index].q != null) cfg.items[index].q -= quantity;
-    await env.DB.batch({ puts: [{ key: "cfg", value: JSON.stringify(cfg) }, orderPut(order), { key: order.expiryKey, value: order.k }], alarmAt: order.expiresAt });
+    await env.DB.batch({ puts: [{ key: "cfg", value: JSON.stringify(cfg) }, orderPut(order), { key: order.expiryKey, value: order.k }, { key: `idx:id:${id}`, value: order.k }], alarmAt: order.expiresAt });
     return J({ ok: 1, id, total: order.total, listTotal, fee: order.fee, disc: discount, items: order.items.map(line => summarizeLine(line, discount)) });
   }
 
@@ -168,6 +189,7 @@ async function handleApi(request, env) {
       })),
       disc: Math.min(90, Math.max(0, Number(body.disc) || 0)),
       fees: [0, 1, 2].map(index => Math.max(0, Math.min(100000, Number(body.fees?.[index]) || 0))),
+      freeShippingThreshold: Math.max(0, Math.min(1000000, Number(body.freeShippingThreshold) || 0)),
       wa: String(body.wa || "").replace(/\D/g, "").slice(0, 15),
       shop: S(body.shop, 60), hist: old.hist || { rev: 0, cost: 0, n: 0 },
     };
@@ -197,6 +219,7 @@ async function handleApi(request, env) {
       const order = await env.DB.get(key, "json");
       if (!order) continue;
       deletes.push(key);
+      if (order.id) deletes.push(`idx:id:${order.id}`);
       if (order.expiryKey) deletes.push(order.expiryKey);
       const reserved = order.stockReserved === true || (order.stockReserved == null && live(order.status));
       order.stockReserved = reserved;
@@ -381,6 +404,28 @@ export class StoreCoordinator {
     await this.ctx.storage.put("system:migrated", true);
   }
 
+  async ensureTrackingIndex() {
+    if (await this.ctx.storage.get("system:tracking-indexed")) return;
+    let cursor = await this.ctx.storage.get("system:tracking-cursor") || undefined;
+    while (true) {
+      const page = await this.ctx.storage.list({ prefix: "app:o:", limit: 501, ...(cursor ? { startAfter: cursor } : {}) });
+      const entries = [...page.entries()];
+      const orders = entries.slice(0, 500).flatMap(([key, stored]) => {
+        try {
+          const value = stored && typeof stored === "object" && "value" in stored ? stored.value : stored;
+          const order = typeof value === "string" ? JSON.parse(value) : value;
+          return order?.id && order?.k ? [[`app:idx:id:${order.id}`, { value: order.k, metadata: null }]] : [];
+        } catch { return []; }
+      });
+      for (let index = 0; index < orders.length; index += 100) await this.ctx.storage.put(Object.fromEntries(orders.slice(index, index + 100)));
+      if (entries.length <= 500) break;
+      cursor = entries[499][0];
+      await this.ctx.storage.put("system:tracking-cursor", cursor);
+    }
+    await this.ctx.storage.delete("system:tracking-cursor");
+    await this.ctx.storage.put("system:tracking-indexed", true);
+  }
+
   async expireOrders() {
     const env = { ...this.env, DB: this.db };
     let processed = 0;
@@ -423,6 +468,7 @@ export class StoreCoordinator {
     const operation = this.tail.then(async () => {
       try {
         await this.migrateLegacy();
+        if (new URL(request.url).pathname === "/api/track") await this.ensureTrackingIndex();
         return await handleApi(request, { ...this.env, DB: this.db });
       } catch (error) {
         const message = error?.message === "request_too_large" ? "request_too_large" : "internal_error";

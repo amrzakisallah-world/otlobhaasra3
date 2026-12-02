@@ -123,6 +123,7 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 .obr a{color:var(--wa);font-weight:800;text-decoration:none}
 .obr button{margin-inline-start:auto;font:inherit;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:9px;padding:6px 10px;cursor:pointer}
 .policy-links{max-width:640px;margin:18px auto 170px;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--mut);font-size:13px}.policy-links a,.policy-inline{color:var(--wa);text-decoration:underline;text-underline-offset:3px}
+.more{border:0;background:none;color:var(--wa);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:2px 0}.feature{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px;margin-top:20px}.feature h2{font-size:18px;margin:0 0 4px}.feature>p{color:var(--mut);font-size:13px;margin:0 0 10px}.bundle-list{display:grid;gap:8px}.bundle{border:1px solid var(--ln);border-radius:11px;padding:10px}.bundle b{display:block}.bundle small{display:block;color:var(--mut);line-height:1.7}.bundle .brow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.bundle button,.feedback button{font:inherit;font-weight:800;border:0;border-radius:9px;background:var(--wa);color:var(--wt);padding:9px 12px;cursor:pointer}.feedback{text-align:center;line-height:1.8}.feedback p{color:var(--mut);font-size:13px}.pd-meta{line-height:1.9}.pd-meta b{color:var(--wa)}.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.track-grid input{min-width:0;width:100%;margin:0;font:inherit;padding:9px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--ink)}.track-grid button{grid-column:1/-1;font:inherit;font-weight:800;border:0;border-radius:9px;background:var(--wa);color:var(--wt);padding:10px;cursor:pointer}.track-result{font-size:14px;font-weight:700;margin-top:8px;min-height:22px}.track-result:empty{display:none}.shipping-offer{background:var(--sf);border:1px solid var(--wa);color:var(--ink);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;line-height:1.7}.shipping-offer[hidden]{display:none}.shipping-offer b{color:var(--wa)}.ship-progress{height:5px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:7px}.ship-progress span{display:block;height:100%;background:var(--wa);border-radius:9px}
 </style>
 </head>
 <body>
@@ -131,11 +132,15 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 <div class="hdr"><div><h1>اطلب منتجاتك مباشرة</h1>
 <p class="sub">اختار الكمية اللي عايزها، وكمّل طلبك على واتساب.</p></div><button type="button" class="thm" id="thm" aria-label="تغيير المظهر">🌓</button></div>
 <div class="info"><div class="tiers"><div class="tier act" id="t20"><b>خصم 20%</b>على كل المنتجات</div><div class="tier" id="t25"><b>خصم 25%</b>لو القايمة 1000 ج</div><div class="tier" id="t30"><b>خصم 30%</b>لو القايمة 2000 ج</div></div>الخصم بيتحسب على إجمالي أسعار القايمة قبل الخصم<br>التوصيل من 30 ج حسب منطقتك داخل القاهرة والجيزة خلال نفس اليوم<br>الدفع عند الاستلام<br>رسوم التوصيل وأي مصاريف إضافية بتظهر قبل تأكيد الطلب. لو مش هتستلم، كلمنا لإلغاء الطلب قبل تجهيز الشحنة.</div>
-<div class="fl"><div class="sw"><input id="q" type="search" placeholder="🔍 دوّر على منتج..." autocomplete="off" aria-label="بحث"><button type="button" class="clrq" id="clrq" aria-label="مسح البحث">✕</button></div><div class="chips" id="chips"></div></div>
+<div class="shipping-offer" id="shipOffer" hidden></div>
+<div class="fl"><div class="sw"><input id="q" type="search" placeholder="🔍 دوّر على منتج..." autocomplete="off" aria-label="بحث"><button type="button" class="clrq" id="clrq" aria-label="مسح البحث">✕</button></div><div class="chips" id="chips" aria-label="تصفية حسب العلامة التجارية"></div><div class="chips" id="categoryChips" aria-label="تصفية حسب نوع المنتج"></div></div>
 <div class="nr" id="nr" hidden>مفيش منتجات بالاسم ده</div>
 <div id="list"></div>
+<section class="feature" aria-labelledby="bundles-title"><h2 id="bundles-title">توليفات جاهزة</h2><p>اختيارات تجمع منتجات من نفس الروتين. خصم السلة بيتحسب تلقائيًا حسب إجمالي أسعار المنتجات.</p><div class="bundle-list" id="bundles"></div></section>
 <div class="sg"><button type="button" class="sgb0" id="sgb">💡 اقترح لي منتجات توصّلني لخصم أعلى</button><div id="sgo"></div></div>
 <div class="sell"><button type="button" id="sellb">بيع معانا</button></div>
+<section class="feature feedback" aria-labelledby="feedback-title"><h2 id="feedback-title">رأيك يهمنا</h2><p>استلمت طلبك؟ ابعتلنا رأيك أو صورة المنتج على واتساب. هننشر آراء العملاء الحقيقية فقط وبإذنهم.</p><button type="button" id="feedbackBtn">شاركنا تجربتك</button></section>
+<section class="feature" aria-labelledby="track-title"><h2 id="track-title">تابع طلبك</h2><p>اكتب رقم الطلب ورقم الموبايل المسجل وقت الطلب.</p><div class="track-grid"><input id="track-id" autocomplete="off" placeholder="رقم الطلب HS-..." aria-label="رقم الطلب"><input id="track-phone" inputmode="tel" autocomplete="tel" placeholder="رقم الموبايل" aria-label="رقم الموبايل"><button type="button" id="trackBtn">اعرض حالة الطلب</button></div><div class="track-result" id="trackResult" role="status" aria-live="polite"></div></section>
 </main>
 <nav class="policy-links" aria-label="سياسات المتجر"><a href="shipping.html">الشحن والتوصيل</a><a href="returns.html">الاستبدال والاسترجاع</a><a href="privacy.html">الخصوصية</a></nav>
 <div class="ov" id="ov" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="sh">
@@ -146,6 +151,7 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 <div class="err" id="se"></div>
 <div class="row"><button type="button" class="x" id="sx">إلغاء</button><button type="button" class="ok" id="so">كمّل على واتساب</button></div>
 </div></div>
+<div class="ov" id="productView" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="pdTitle"><h2 id="pdTitle"></h2><div class="pd-meta" id="pdMeta"></div><div class="row"><button type="button" class="x" id="pdClose">إغلاق</button><button type="button" class="ok" id="pdAdd">أضف للسلة</button></div></div></div>
 <div class="cs" id="cs" hidden><div class="csb" role="dialog" aria-modal="true" aria-labelledby="csh1">
 <div class="csh"><h2 id="csh1">🛒 طلبك</h2><button type="button" class="csx" id="csx" aria-label="إغلاق">✕</button></div>
 <div id="csl"></div><div class="cst" id="cst"></div>
@@ -167,6 +173,7 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 /* ===== البيانات — الملف ده اللي بتعدّله ===== */
 var API=""; /* نفس النطاق؛ Netlify يمرر /api إلى Worker */
 var WA="201159117447";
+var FREE_SHIPPING_THRESHOLD=1000;
 var SELLERS={a:{tel:WA},b:{tel:WA},c:{tel:WA}}; /* الروابط الحالية تستخدم رقم واتساب نفسه */
 var ZONES=[
 {t:"قريبة",d:"شبرا، وسط البلد، العباسية، مصر الجديدة، مدينة نصر",fee:30},
@@ -186,6 +193,11 @@ var OFF={0:100,1:200,2:250,3:100,4:240,5:160,6:230,7:175,8:175,10:325,11:295,12:
 /* الستوك من شيت التسعير (نفس ترتيب P). null = مفيش رقم في الشيت = بدون حد.
    العميل مابيشوفش حاجة إلا لما الباقي يبقى 10 أو أقل، و0 = خلص. */
 var STOCK=[50, 105, 34, 95, 104, 75, 62, 101, 142, 63, 93, 37, 42, 35, 51, 66, 61, 30, 22, 60, 40, 18, 17, 15, 14, 19, 14, 70, 12];
+var BUNDLES=[
+{title:"روتين أساسيات الشعر",items:[10,11,12,13]},
+{title:"روتين شعر الأطفال",items:[17,18,19,24]},
+{title:"روتين ترطيب بسيط",items:[0,3,7]}
+];
 
 /* ===== المنطق — مفيش داعي تعدّل تحت الخط ده ===== */
 const $=id=>document.getElementById(id),LOW=10;
@@ -199,7 +211,7 @@ const netTotal=(r,items=Q)=>Object.keys(items).reduce((t,i)=>t+items[i]*Math.rou
 const newId=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
 const stk=i=>STOCK[i]==null?null:STOCK[i];
 const cap=i=>stk(i)==null?99:Math.min(99,stk(i));
-const fee=()=>{const z=document.querySelector('input[name=zn]:checked');return z?ZONES[+z.value].fee:null};
+const fee=()=>{const z=document.querySelector('input[name=zn]:checked');if(!z)return null;const total=netTotal(rate(lt()));return FREE_SHIPPING_THRESHOLD>0&&total>=FREE_SHIPPING_THRESHOLD?0:ZONES[+z.value].fee};
 const phone=v=>{let d=v.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,"").replace(/^(0020|20)/,"0");return/^01[0125]\d{8}$/.test(d)?d:""};
 let Q={};
 
@@ -210,9 +222,29 @@ function buildList(){let h="";
 Object.keys(B).forEach(g=>{const b=B[g];
 h+=`<div class="brand"><h2 class="bn" style="background:${b.c}">${b.n}</h2><img src="${b.img}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async" alt="منتجات ${b.n}"></div>`;
 P.forEach((p,i)=>{if(p[0]!==g)return;const out=stk(i)===0,d=out?" disabled":"";
-h+=`<div class="p${out?" off":""}" id="p${i}"><div><div class="n">${esc(p[1])}${badge(i)}</div><div class="pr" id="pr${i}"></div></div><div class="st"><button type="button" data-m="${i}" aria-label="نقص"${d}>−</button><input type="number" inputmode="numeric" min="0" max="${cap(i)}" data-q="${i}" placeholder="0" aria-label="الكمية: ${esc(p[1])}"${d}><button type="button" data-p="${i}" aria-label="زوّد"${d}>+</button></div></div>`})});
+h+=`<div class="p${out?" off":""}" id="p${i}"><div><div class="n">${esc(p[1])}${badge(i)}</div><div class="pr" id="pr${i}"></div><button type="button" class="more" data-detail="${i}">تفاصيل المنتج</button></div><div class="st"><button type="button" data-m="${i}" aria-label="نقص"${d}>−</button><input type="number" inputmode="numeric" min="0" max="${cap(i)}" data-q="${i}" placeholder="0" aria-label="الكمية: ${esc(p[1])}"${d}><button type="button" data-p="${i}" aria-label="زوّد"${d}>+</button></div></div>`})});
 $("list").innerHTML=h;
 $("zs").innerHTML=ZONES.map((z,i)=>`<label class="zc"><input type="radio" name="zn" value="${i}"><span><b>${z.t} · ${z.fee} ج</b><small>${z.d}</small></span></label>`).join("")}buildList();
+function renderBundles(){
+$("bundles").innerHTML=BUNDLES.map((c,k)=>{const sum=c.items.reduce((t,i)=>t+P[i][2],0),names=c.items.map(i=>P[i][1]).join(" · "),out=c.items.some(i=>stk(i)===0);
+return'<div class="bundle"><b>'+esc(c.title)+'</b><small>'+esc(names)+'</small><div class="brow"><small>بسعر القائمة: '+f(sum)+' ج'+(out?' · منتج غير متاح حاليًا':'')+'</small><button type="button" data-bundle="'+k+'"'+(out?' disabled':'')+'>ضيف التوليفة</button></div></div>'}).join("")}
+let pdItem=-1;
+function showProduct(i){const p=P[i],s=stk(i),r=rate(lt());pdItem=i;$("pdTitle").textContent=p[1];
+$("pdMeta").innerHTML='<b>العلامة التجارية:</b> '+esc(B[p[0]].n)+'<br><b>سعر القائمة:</b> '+f(p[2])+' ج<br><b>السعر بخصم السلة الحالي:</b> '+f(Math.round(p[2]*(1-r)))+' ج <small>(خصم السلة قد يتغير حسب إجمالي الطلب)</small><br><b>التوفر:</b> '+(s===0?'<span style="color:#b91c1c">غير متاح حاليًا</span>':s===null?'متاح — الكمية غير محددة':s<=LOW?'متاح · باقي '+s:'متاح')+'<p style="font-size:13px;color:var(--mut)">المكونات وطريقة الاستخدام حسب العبوة. لو محتاج تفاصيل المنتج قبل الشراء، اسألنا على واتساب.</p><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('محتاج تفاصيل عن المنتج: '+p[1])+'" target="_blank" rel="noopener">اسأل عن المنتج</a>';
+$("pdAdd").disabled=s===0;$("productView").hidden=false}
+function closeProduct(){$("productView").hidden=true;pdItem=-1}
+$("pdClose").onclick=closeProduct;$("productView").addEventListener("click",e=>{if(e.target===$("productView"))closeProduct()});
+$("pdAdd").onclick=()=>{if(pdItem>=0){set(pdItem,(Q[pdItem]||0)+1,{u:1});closeProduct()}};
+$ ("feedbackBtn").onclick=()=>{location.href="https://wa.me/"+WA+"?text="+encodeURIComponent("حابب أشارك رأيي عن تجربتي مع المتجر")};
+$ ("trackBtn").onclick=async()=>{const id=$("track-id").value.trim().toUpperCase(),ph=phone($("track-phone").value),out=$("trackResult"),btn=$("trackBtn");
+if(!/^HS-\d{6}-(?:[A-F0-9]{8}|[A-F0-9]{32})$/.test(id)||!ph){out.textContent="اكتب رقم الطلب ورقم موبايل مصري صحيح.";return}
+btn.disabled=true;out.textContent="بندور على الطلب...";
+try{const response=await fetch(API+"/api/track",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id,phone:ph})}),result=await response.json();
+if(response.status===404)out.textContent="مش لاقيين طلب بالبيانات دي. راجع رقم الطلب والموبايل وحاول تاني.";
+else if(response.status===429)out.textContent="وصلت لحد محاولات البحث مؤقتًا. جرّب بعد شوية.";
+else if(!response.ok)out.textContent="حصلت مشكلة مؤقتة. جرّب تاني أو كلمنا على واتساب.";
+else{const statuses={new:"استلمنا طلبك وبنراجعه للتأكيد.",confirmed:"طلبك اتأكد وجاري تجهيزه أو توصيله.",delivered:"تم تسجيل الطلب على إنه اتسلّم.",cancelled:"الطلب ملغي. لو ده مش متوقع كلمنا على واتساب."};out.textContent="طلب "+result.id+": "+(statuses[result.status]||"حالة الطلب غير متاحة.")+(result.zone?" منطقة التوصيل: "+result.zone+".":"")}}
+catch(e){out.textContent="تعذر الاتصال. جرّب تاني بعد شوية."}finally{btn.disabled=false}};
 
 /* ===== الحالة ===== */
 function set(i,v,o){o=o||{};v=Math.max(0,Math.floor(Number(v)||0));const c=cap(i);
@@ -223,6 +255,9 @@ $("p"+i).classList.toggle("on",!!v);ls.set("ord-q",JSON.stringify(Q));render()}
 const cartOpen=()=>!$("cs").hidden;
 function render(){
 const ks=Object.keys(Q),L=lt(),r=rate(L),net=netTotal(r),dv=fee();let n=0;ks.forEach(i=>n+=Q[i]);
+renderBundles();
+const offer=$("shipOffer"),threshold=Number(FREE_SHIPPING_THRESHOLD)||0;offer.hidden=threshold<=0;
+if(threshold>0){const left=Math.max(0,threshold-net),pct=Math.min(100,Math.round(net/threshold*100));offer.innerHTML=left?"زوّد <b>"+f(left)+" ج</b> على منتجاتك بعد الخصم عشان تاخد توصيل مجاني لكل المناطق.<div class=\"ship-progress\"><span style=\"width:"+pct+"%\"></span></div>":"🎉 <b>مبروك، توصيل طلبك مجاني!</b>"}
 $("dl").textContent=dv===null?"(+ التوصيل حسب منطقتك)":"(+ "+dv+" ج توصيل)";
 $("tot").textContent=f(net)+" ج";
 P.forEach((p,i)=>{let h=pt(i,r);if(Q[i]){const u=Math.round(p[2]*(1-r));h+='<span class="sub-item">'+Q[i]+" × "+f(u)+" = "+f(Q[i]*u)+" ج</span>"}$("pr"+i).innerHTML=h});
@@ -241,6 +276,8 @@ $("cst").innerHTML='<div class="r"><span>بسعر القايمة</span><span>'+f
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
 if(d.p!==undefined){const i=+d.p;set(i,(Q[i]||0)+1,{u:1})}
 else if(d.m!==undefined){const i=+d.m;set(i,(Q[i]||0)-1)}
+else if(d.detail!==undefined)showProduct(+d.detail)
+else if(d.bundle!==undefined){BUNDLES[+d.bundle].items.forEach(i=>set(i,(Q[i]||0)+1,{u:1}));$("go").scrollIntoView({block:"center",behavior:"smooth"})}
 else if(d.del!==undefined)set(+d.del,0)});
 document.addEventListener("input",e=>{if(e.target.dataset.q!==undefined)set(+e.target.dataset.q,e.target.value,{nw:1,u:1})});
 document.addEventListener("change",e=>{if(e.target.dataset.q!==undefined)set(+e.target.dataset.q,e.target.value)});
@@ -292,22 +329,26 @@ ov.onclick=e=>{if(e.target===ov)ov.hidden=true};
 $("so").onclick=()=>{const n=$("sn").value.trim(),p=$("sp").value.trim(),k=$("sk").value.trim();
 if(!n||p.replace(/\D/g,"").length<8||!k){$("se").textContent="اكتب الاسم ورقم التليفون ونوع المنتج";return}
 location.href="https://wa.me/"+WA+"?text="+encodeURIComponent("عايز أعرض منتج معاكم\nالاسم: "+n+"\nالتليفون: "+p+"\nنوع المنتج: "+k)};
-addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeAll();closeProduct()}});
 
 /* ===== المظهر والبحث ===== */
 $("thm").onclick=()=>{const h=document.documentElement,dk=h.getAttribute("data-theme")==="dark"||(!h.hasAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);h.setAttribute("data-theme",dk?"light":"dark")};
 const nz=t=>String(t).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u0652]/g,"").trim();
 let br="all";
+const CATS={face:{n:"الوجه",i:[0,1,7,8,9]},hair:{n:"الشعر",i:[10,11,12,13,14,15,16,17,18,19,24,25,26,28]},body:{n:"الجسم",i:[2,3,4,5,6,20,21,27]},kids:{n:"الأطفال",i:[17,18,19,20,21,22,23,24,25,26,27,28]},vitamins:{n:"الفيتامينات",i:[23]}};
+let cat="all";
 $("chips").innerHTML='<button type="button" data-br="all" class="on">الكل</button>'+Object.keys(B).map(k=>`<button type="button" data-br="${k}">${B[k].n}</button>`).join("");
+$("categoryChips").innerHTML='<button type="button" data-cat="all" class="on">كل الأنواع</button>'+Object.keys(CATS).map(k=>`<button type="button" data-cat="${k}">${CATS[k].n}</button>`).join("");
 function ap(){const q=nz($("q").value),els=$("list").children;let any=false,vis=false,hd=null;
 for(const e of els){
 if(e.classList.contains("brand")){if(hd)hd.style.display=vis?"":"none";hd=e;vis=false;continue}
-const id=+e.id.slice(1),ok=(br==="all"||P[id][0]===br)&&(!q||nz(P[id][1]).includes(q));
+const id=+e.id.slice(1),inCat=cat==="all"||CATS[cat].i.includes(id),ok=(br==="all"||P[id][0]===br)&&inCat&&(!q||nz(P[id][1]).includes(q));
 e.style.display=ok?"":"none";if(ok)vis=any=true}
 if(hd)hd.style.display=vis?"":"none";$("nr").hidden=any}
 $("q").addEventListener("input",()=>{$("clrq").classList.toggle("show",!!$("q").value);ap()});
 $("clrq").onclick=()=>{$("q").value="";$("q").dispatchEvent(new Event("input"));$("q").focus()};
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;br=b.dataset.br;[...$("chips").children].forEach(x=>x.classList.toggle("on",x===b));ap()});
+$("categoryChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.cat;[...$("categoryChips").children].forEach(x=>x.classList.toggle("on",x===b));ap()});
 
 /* ===== الموقع ===== */
 const ADP=$("ad").placeholder;
@@ -363,7 +404,7 @@ $("obn").onclick=()=>{ls.set("ord-last","");Object.keys(Q).forEach(i=>set(+i,0))
 setInterval(showOb,30000);addEventListener("pageshow",showOb);document.addEventListener("visibilitychange",showOb);
 /* ===== ربط لوحة التحكم: الستوك والأسعار والتوصيل ورقم واتساب بتيجي من الداش بورد (لو فشل بيكمل بالأرقام اللي فوق) ===== */
 fetch(API+"/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.stock||c.stock.length!==P.length)return;
-STOCK=c.stock;c.price.forEach((v,i)=>{if(Number.isFinite(+v)&&+v>=0)P[i][2]=+v});(c.fees||[]).forEach((v,i)=>{if(ZONES[i])ZONES[i].fee=v});
+STOCK=c.stock;FREE_SHIPPING_THRESHOLD=Math.max(0,Number(c.freeShippingThreshold)||0);c.price.forEach((v,i)=>{if(Number.isFinite(+v)&&+v>=0)P[i][2]=+v});(c.fees||[]).forEach((v,i)=>{if(ZONES[i])ZONES[i].fee=v});
 if(/^\d{10,15}$/.test(c.wa||"")){WA=c.wa;Object.keys(SELLERS).forEach(k=>SELLERS[k].tel=WA)}
 const q=Object.assign({},Q);buildList();Q={};Object.keys(q).forEach(i=>set(+i,q[i]));
 const z=document.querySelector('input[name=zn][value="'+ls.get("ord-zn")+'"]');if(z)z.checked=true;
