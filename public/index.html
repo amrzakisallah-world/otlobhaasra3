@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#128c4a">
 <meta name="description" content="خصم 20% من 1000 ج، و25% من 2000 ج، و30% من 3000 ج. التوصيل من 30 ج حسب المنطقة والدفع عند الاستلام.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="اطلب منتجاتك بخصم يوصل لـ 30%">
 <meta property="og:description" content="اختار الكمية وابعت طلبك على واتساب. توصيل نفس اليوم والدفع عند الاستلام.">
+<link rel="canonical" href="https://otlobhaasra3.amrzakisallah.workers.dev/">
 <meta property="og:url" content="https://otlobhaasra3.amrzakisallah.workers.dev/">
 <meta property="og:image" content="https://otlobhaasra3.amrzakisallah.workers.dev/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,12 +38,12 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 .p{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-top:8px}
 .p .n{font-weight:600;line-height:1.35}.p .pr{color:var(--mut);font-size:13px}
 .st{display:flex;align-items:center;gap:4px;flex:none}
-.st button{width:38px;height:38px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:21px;cursor:pointer}
+.st button{width:44px;height:44px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:21px;cursor:pointer}
 .st input{width:46px;height:38px;text-align:center;font:inherit;border:1px solid var(--ln);border-radius:9px;background:var(--sf);color:var(--ink)}
 .p.on{border-color:var(--wa);background:rgba(18,140,74,.08)}
 .form{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-top:24px}
 .form h2{font-size:17px;margin:0 0 10px}
-.form input,.form textarea,.form select{width:100%;font:inherit;padding:10px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--ink);margin-bottom:8px}
+.form input,.form textarea,.form select{width:100%;font:inherit;padding:10px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--ink);margin-bottom:8px}.field-label{display:block;font-weight:700;font-size:13px;margin:4px 0 3px}
 :focus-visible{outline:2px solid var(--wa);outline-offset:2px}
 .bar{position:fixed;left:12px;right:12px;bottom:calc(42px + env(safe-area-inset-bottom,0px));max-width:616px;margin:0 auto;background:var(--sf);border:1.5px solid var(--wa);border-radius:16px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:5}
 .bar-main{display:flex;gap:10px;align-items:center}.bar-main>div{flex:1;min-width:0}.bar small{color:var(--mut)}.bar b{font-size:19px;display:block}
@@ -97,7 +98,7 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 .ci{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--ln);padding:10px 0}
 .ci .t{flex:1;min-width:0}.ci .t b{display:block;font-size:14px;line-height:1.4}.ci .t small{color:var(--mut)}
 .ci .ct{display:flex;align-items:center;gap:4px;flex:none}
-.ci .ct button{width:32px;height:32px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.ci .ct button{width:44px;height:44px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
 .ci .ct span{min-width:24px;text-align:center;font-weight:800}
 .ci .ct .dl{border:0;background:none;font-size:16px}
 .cst{margin-top:10px;line-height:1.9;font-size:14px}.cst .r{display:flex;justify-content:space-between}.cst .g{font-weight:800;font-size:16px;color:var(--wa)}
@@ -130,9 +131,9 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 <main>
 <div class="ob" id="ob" hidden><b id="obt"></b><small>موعد التوصيل تقريبي، وبيتأكد معاك على واتساب.</small><div class="obr"><a id="oba" href="#">اسأل عن طلبك</a><button type="button" id="obn">ابدأ طلب جديد</button></div></div>
 <div class="hdr"><div><h1>اطلب منتجاتك مباشرة</h1>
-<p class="sub">اختار الكمية اللي عايزها، وكمّل طلبك على واتساب.</p></div><button type="button" class="thm" id="thm" aria-label="تغيير المظهر">🌓</button></div>
+<p class="sub">اختار الكمية اللي عايزها، وكمّل طلبك على واتساب.</p><small>تقدر تفتح عبوة الشحن وتفحص المنتج مع المندوب قبل الاستلام، مع الحفاظ على أختام المنتج الداخلية.</small></div><button type="button" class="thm" id="thm" aria-label="تغيير المظهر">🌓</button></div>
 <div class="info"><div class="tiers"><div class="tier" id="t20"><b>خصم 20%</b>لو القايمة 1000 ج</div><div class="tier" id="t25"><b>خصم 25%</b>لو القايمة 2000 ج</div><div class="tier" id="t30"><b>خصم 30%</b>لو القايمة 3000 ج</div></div>مفيش خصم على الطلبات الأقل من 1000 ج. الخصم بيتحسب على إجمالي أسعار القايمة قبل الخصم<br>التوصيل من 30 ج حسب منطقتك داخل القاهرة والجيزة خلال نفس اليوم<br>الدفع عند الاستلام<br>رسوم التوصيل وأي مصاريف إضافية بتظهر قبل تأكيد الطلب. لو مش هتستلم، كلمنا لإلغاء الطلب قبل تجهيز الشحنة.</div>
-<div class="shipping-offer" id="shipOffer" hidden></div>
+<div id="cfgNotice" class="err" role="status" aria-live="polite" hidden></div><div class="shipping-offer" id="shipOffer" hidden></div>
 <div class="fl"><div class="sw"><input id="q" type="search" placeholder="🔍 دوّر على منتج..." autocomplete="off" aria-label="بحث"><button type="button" class="clrq" id="clrq" aria-label="مسح البحث">✕</button></div><div class="chips" id="chips" aria-label="تصفية حسب العلامة التجارية"></div><div class="chips" id="categoryChips" aria-label="تصفية حسب نوع المنتج"></div></div>
 <div class="nr" id="nr" hidden>مفيش منتجات بالاسم ده</div>
 <div id="list"></div>
@@ -140,14 +141,14 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 <div class="sg"><button type="button" class="sgb0" id="sgb">💡 اقترح لي منتجات توصّلني لخصم أعلى</button><div id="sgo"></div></div>
 <div class="sell"><button type="button" id="sellb">بيع معانا</button></div>
 <section class="feature feedback" aria-labelledby="feedback-title"><h2 id="feedback-title">رأيك يهمنا</h2><p>استلمت طلبك؟ ابعتلنا رأيك أو صورة المنتج على واتساب. هننشر آراء العملاء الحقيقية فقط وبإذنهم.</p><button type="button" id="feedbackBtn">شاركنا تجربتك</button></section>
-<section class="feature" aria-labelledby="track-title"><h2 id="track-title">تابع طلبك</h2><p>اكتب رقم الطلب ورقم الموبايل المسجل وقت الطلب.</p><div class="track-grid"><input id="track-id" autocomplete="off" placeholder="رقم الطلب HS-..." aria-label="رقم الطلب"><input id="track-phone" inputmode="tel" autocomplete="tel" placeholder="رقم الموبايل" aria-label="رقم الموبايل"><button type="button" id="trackBtn">اعرض حالة الطلب</button></div><div class="track-result" id="trackResult" role="status" aria-live="polite"></div></section>
+<section class="feature" aria-labelledby="track-title"><h2 id="track-title">تابع طلبك</h2><p>اكتب رقم الطلب ورقم الموبايل المسجل وقت الطلب.</p><div class="track-grid"><label class="field-label" for="track-id">رقم الطلب</label><label class="field-label" for="track-phone">رقم الموبايل</label><input id="track-id" autocomplete="off" placeholder="HS-..." aria-label="رقم الطلب"><input id="track-phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" aria-label="رقم الموبايل"><button type="button" id="trackBtn">اعرض حالة الطلب</button></div><div class="track-result" id="trackResult" role="status" aria-live="polite"></div></section>
 </main>
 <nav class="policy-links" aria-label="سياسات المتجر"><a href="shipping.html">الشحن والتوصيل</a><a href="returns.html">الاستبدال والاسترجاع</a><a href="privacy.html">الخصوصية</a></nav>
 <div class="ov" id="ov" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="sh">
 <h2 id="sh">عايز تعرض منتجك معانا؟</h2>
-<input id="sn" placeholder="اسمك" autocomplete="name">
-<input id="sp" placeholder="رقم تليفونك" inputmode="tel" autocomplete="tel">
-<input id="sk" placeholder="نوع المنتج اللي عايز تعرضه">
+<label class="field-label" for="sn">اسمك</label><input id="sn" placeholder="اكتب اسمك" autocomplete="name">
+<label class="field-label" for="sp">رقم تليفونك</label><input id="sp" placeholder="رقم الموبايل" inputmode="tel" autocomplete="tel">
+<label class="field-label" for="sk">نوع المنتج</label><input id="sk" placeholder="اكتب نوع المنتج اللي عايز تعرضه">
 <div class="err" id="se"></div>
 <div class="row"><button type="button" class="x" id="sx">إلغاء</button><button type="button" class="ok" id="so">كمّل على واتساب</button></div>
 </div></div>
@@ -158,11 +159,11 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 <div class="form"><h3>التوصيل</h3>
 <div class="zs" id="zs" role="radiogroup" aria-label="منطقة التوصيل"></div>
 <h3>بياناتك</h3>
-<input id="nm" placeholder="الاسم" autocomplete="name">
-<input id="ph" placeholder="رقم موبايلك (01xxxxxxxxx)" inputmode="tel" autocomplete="tel">
-<textarea id="ad" rows="2" placeholder="العنوان: الشارع، رقم العمارة، الدور، الشقة، وعلامة مميزة"></textarea>
+<label for="nm">الاسم</label><input id="nm" placeholder="اكتب اسمك" autocomplete="name">
+<label for="ph">رقم الموبايل</label><input id="ph" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel">
+<label for="ad">عنوان التوصيل</label><textarea id="ad" rows="2" placeholder="الشارع، رقم العمارة، الدور، الشقة، وعلامة مميزة"></textarea>
 <button type="button" class="loc" id="loc">📍 التوصيل لنفس مكاني الحالي</button><div class="locs" id="locs"></div>
-<textarea id="nt" rows="2" placeholder="ملاحظات (اختياري)"></textarea>
+<label for="nt">ملاحظات (اختياري)</label><textarea id="nt" rows="2" placeholder="أي تفاصيل تساعدنا في توصيل طلبك"></textarea>
 <p style="font-size:12px;line-height:1.8;color:var(--mut);margin:2px 0 8px">بإرسال الطلب، أنت بتقر إنك اطلعت على <a class="policy-inline" href="shipping.html">سياسة الشحن</a> و<a class="policy-inline" href="returns.html">الاستبدال والاسترجاع</a> و<a class="policy-inline" href="privacy.html">الخصوصية</a>.</p>
 <div class="err" id="er" role="alert"></div></div>
 <div class="csf"><button type="button" class="csc" id="csc">كمّل تسوّق</button><button type="button" class="csg" id="csg">ابعت على واتساب</button></div>
@@ -229,10 +230,10 @@ function renderBundles(){
 $("bundles").innerHTML=BUNDLES.map((c,k)=>{const sum=c.items.reduce((t,i)=>t+P[i][2],0),names=c.items.map(i=>P[i][1]).join(" · "),out=c.items.some(i=>stk(i)===0);
 return'<div class="bundle"><b>'+esc(c.title)+'</b><small>'+esc(names)+'</small><div class="brow"><small>بسعر القائمة: '+f(sum)+' ج'+(out?' · منتج غير متاح حاليًا':'')+'</small><button type="button" data-bundle="'+k+'"'+(out?' disabled':'')+'>ضيف التوليفة</button></div></div>'}).join("")}
 let pdItem=-1;
-function showProduct(i){const p=P[i],s=stk(i),r=rate(lt());pdItem=i;$("pdTitle").textContent=p[1];
+function showProduct(i){focusReturn=document.activeElement;const p=P[i],s=stk(i),r=rate(lt());pdItem=i;$("pdTitle").textContent=p[1];
 $("pdMeta").innerHTML='<b>العلامة التجارية:</b> '+esc(B[p[0]].n)+'<br><b>سعر القائمة:</b> '+f(p[2])+' ج<br><b>السعر بخصم السلة الحالي:</b> '+f(Math.round(p[2]*(1-r)))+' ج <small>(خصم السلة قد يتغير حسب إجمالي الطلب)</small><br><b>التوفر:</b> '+(s===0?'<span style="color:#b91c1c">غير متاح حاليًا</span>':s===null?'متاح — الكمية غير محددة':s<=LOW?'متاح · باقي '+s:'متاح')+'<p style="font-size:13px;color:var(--mut)">المكونات وطريقة الاستخدام حسب العبوة. لو محتاج تفاصيل المنتج قبل الشراء، اسألنا على واتساب.</p><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('محتاج تفاصيل عن المنتج: '+p[1])+'" target="_blank" rel="noopener">اسأل عن المنتج</a>';
-$("pdAdd").disabled=s===0;$("productView").hidden=false}
-function closeProduct(){$("productView").hidden=true;pdItem=-1}
+$("pdAdd").disabled=s===0;$("productView").hidden=false;$("pdClose").focus()}
+function closeProduct(){$("productView").hidden=true;pdItem=-1;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}
 $("pdClose").onclick=closeProduct;$("productView").addEventListener("click",e=>{if(e.target===$("productView"))closeProduct()});
 $("pdAdd").onclick=()=>{if(pdItem>=0){set(pdItem,(Q[pdItem]||0)+1,{u:1});closeProduct()}};
 $ ("feedbackBtn").onclick=()=>{location.href="https://wa.me/"+WA+"?text="+encodeURIComponent("حابب أشارك رأيي عن تجربتي مع المتجر")};
@@ -253,6 +254,8 @@ if(v)Q[i]=v;else delete Q[i];
 const inp=document.querySelector('[data-q="'+i+'"]');if(!o.nw||+inp.value!==v)inp.value=v||"";
 $("p"+i).classList.toggle("on",!!v);ls.set("ord-q",JSON.stringify(Q));render()}
 const cartOpen=()=>!$("cs").hidden;
+let focusReturn=null;
+function keepFocusIn(dialog,e){if(e.key!=="Tab")return;const nodes=[...dialog.querySelectorAll("button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href],[tabindex]")].filter(x=>x.getAttribute("tabindex")!=="-1"&&x.offsetParent!==null);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
 function render(){
 const ks=Object.keys(Q),L=lt(),r=rate(L),net=netTotal(r),dv=fee();let n=0;ks.forEach(i=>n+=Q[i]);
 renderBundles();
@@ -288,8 +291,8 @@ try{const s=JSON.parse(ls.get("ord-q")||"{}");Object.keys(s).forEach(i=>P[i]&&se
 
 /* ===== السلة / إتمام الطلب ===== */
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
-function openCart(){$("cs").hidden=false;document.body.style.overflow="hidden";render()}
-function closeAll(){$("cs").hidden=true;$("ov").hidden=true;document.body.style.overflow=""}
+function openCart(){focusReturn=document.activeElement;$("cs").hidden=false;document.body.style.overflow="hidden";render();$("csx").focus()}
+function closeAll(){$("cs").hidden=true;$("ov").hidden=true;document.body.style.overflow="";if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}
 $("cartb").onclick=openCart;
 $("go").onclick=()=>Object.keys(Q).length?openCart():toast("اختار منتج واحد على الأقل");
 $("csx").onclick=$("csc").onclick=closeAll;
@@ -323,13 +326,13 @@ location.href="https://wa.me/"+tel+"?text="+encodeURIComponent(m)}
 
 /* ===== بيع معانا ===== */
 const ov=$("ov");
-$("sellb").onclick=()=>{ov.hidden=false;$("se").textContent="";$("sn").focus()};
-$("sx").onclick=()=>ov.hidden=true;
-ov.onclick=e=>{if(e.target===ov)ov.hidden=true};
+$("sellb").onclick=()=>{focusReturn=document.activeElement;ov.hidden=false;$("se").textContent="";$("sn").focus()};
+$("sx").onclick=()=>{ov.hidden=true;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()};
+ov.onclick=e=>{if(e.target===ov){ov.hidden=true;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}};
 $("so").onclick=()=>{const n=$("sn").value.trim(),p=$("sp").value.trim(),k=$("sk").value.trim();
 if(!n||p.replace(/\D/g,"").length<8||!k){$("se").textContent="اكتب الاسم ورقم التليفون ونوع المنتج";return}
 location.href="https://wa.me/"+WA+"?text="+encodeURIComponent("عايز أعرض منتج معاكم\nالاسم: "+n+"\nالتليفون: "+p+"\nنوع المنتج: "+k)};
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeAll();closeProduct()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("cs").hidden)closeAll();else if(!$("productView").hidden)closeProduct();else if(!ov.hidden){ov.hidden=true;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}return}if(!$("cs").hidden)keepFocusIn($("cs"),e);else if(!$("productView").hidden)keepFocusIn($("productView"),e);else if(!ov.hidden)keepFocusIn($("ov"),e)});
 
 /* ===== المظهر والبحث ===== */
 $("thm").onclick=()=>{const h=document.documentElement,dk=h.getAttribute("data-theme")==="dark"||(!h.hasAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);h.setAttribute("data-theme",dk?"light":"dark")};
@@ -342,7 +345,7 @@ $("categoryChips").innerHTML='<button type="button" data-cat="all" class="on">ك
 function ap(){const q=nz($("q").value),els=$("list").children;let any=false,vis=false,hd=null;
 for(const e of els){
 if(e.classList.contains("brand")){if(hd)hd.style.display=vis?"":"none";hd=e;vis=false;continue}
-const id=+e.id.slice(1),inCat=cat==="all"||CATS[cat].i.includes(id),ok=(br==="all"||P[id][0]===br)&&inCat&&(!q||nz(P[id][1]).includes(q));
+const id=+e.id.slice(1),inCat=cat==="all"||CATS[cat].i.includes(id),ok=(br==="all"||P[id][0]===br)&&inCat&&(!q||nz(P[id][1]+" "+B[P[id][0]].n+" "+(Object.keys(CATS).filter(k=>CATS[k].i.includes(id)).map(k=>CATS[k].n).join(" "))).includes(q));
 e.style.display=ok?"":"none";if(ok)vis=any=true}
 if(hd)hd.style.display=vis?"":"none";$("nr").hidden=any}
 $("q").addEventListener("input",()=>{$("clrq").classList.toggle("show",!!$("q").value);ap()});
@@ -403,12 +406,12 @@ $("oba").href="https://wa.me/"+o.tel+"?text="+encodeURIComponent("بخصوص ط�
 $("obn").onclick=()=>{ls.set("ord-last","");Object.keys(Q).forEach(i=>set(+i,0));showOb()};
 setInterval(showOb,30000);addEventListener("pageshow",showOb);document.addEventListener("visibilitychange",showOb);
 /* ===== ربط لوحة التحكم: الستوك والأسعار والتوصيل ورقم واتساب بتيجي من الداش بورد (لو فشل بيكمل بالأرقام اللي فوق) ===== */
-fetch(API+"/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.stock||c.stock.length!==P.length)return;
+fetch(API+"/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.stock||c.stock.length!==P.length){$("cfgNotice").hidden=false;$("cfgNotice").textContent="تعذر تحديث الأسعار والتوفر الآن؛ التأكيد النهائي حسب السعر والمخزون وقت تسجيل الطلب.";return}$("cfgNotice").hidden=true;
 STOCK=c.stock;FREE_SHIPPING_THRESHOLD=Math.max(0,Number(c.freeShippingThreshold)||0);c.price.forEach((v,i)=>{if(Number.isFinite(+v)&&+v>=0)P[i][2]=+v});(c.fees||[]).forEach((v,i)=>{if(ZONES[i])ZONES[i].fee=v});
 if(/^\d{10,15}$/.test(c.wa||"")){WA=c.wa;Object.keys(SELLERS).forEach(k=>SELLERS[k].tel=WA)}
 const q=Object.assign({},Q);buildList();Q={};Object.keys(q).forEach(i=>set(+i,q[i]));
 const z=document.querySelector('input[name=zn][value="'+ls.get("ord-zn")+'"]');if(z)z.checked=true;
-ap();render()}).catch(()=>{});
+ap();render()}).catch(()=>{$("cfgNotice").hidden=false;$("cfgNotice").textContent="تعذر الاتصال لتحديث الأسعار والتوفر؛ التأكيد النهائي حسب السعر والمخزون وقت تسجيل الطلب."});
 showOb();
 render();
 </script>
