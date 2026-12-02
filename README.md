@@ -35,6 +35,7 @@
 ## التطوير المحلي
 
 - افتح `public/index.html` لمعاينة الواجهة فقط؛ اتصال API يحتاج Worker وKV وDurable Object منشورين.
+- إعداد `run_worker_first` يمرر كل المسارات إلى Worker لتطبيق ترويسات الأمان على الصفحات والأصول وواجهات API.
 - للتطوير المتكامل استخدم `npx wrangler dev` ثم وجّه Netlify Dev أو المتصفح إلى Worker المحلي حسب إعدادات بيئتك.
 - لا تضع `ADMIN_PASSWORD` في ملفات المشروع أو واجهة المتجر. استخدم أسرار Cloudflare.
 
