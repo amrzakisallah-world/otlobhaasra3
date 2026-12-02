@@ -36,7 +36,7 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 .brand .bn{margin:0;padding:10px 14px;font-weight:800;font-size:18px;color:#fff}
 .brand img{display:block;width:100%;height:auto;background:#fff}
 .p{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-top:8px}
-.p .n{font-weight:600;line-height:1.35}.p .pr{color:var(--mut);font-size:13px}
+.p .n{font-weight:600;line-height:1.35}.p .pr{color:var(--mut);font-size:13px}.product-info{flex:1;min-width:0}.product-thumb{width:58px;height:64px;flex:none;object-fit:contain;border:1px solid var(--ln);border-radius:9px;background:#fff}.pd-image{display:block;width:100%;height:220px;object-fit:contain;background:#fff;border:1px solid var(--ln);border-radius:11px;margin-bottom:10px}.pd-image[hidden]{display:none}
 .st{display:flex;align-items:center;gap:4px;flex:none}
 .st button{width:44px;height:44px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:21px;cursor:pointer}
 .st input{width:46px;height:38px;text-align:center;font:inherit;border:1px solid var(--ln);border-radius:9px;background:var(--sf);color:var(--ink)}
@@ -153,7 +153,7 @@ h1{font-size:26px;font-weight:800;margin:6px 0 4px;line-height:1.3}
 <div class="err" id="se"></div>
 <div class="row"><button type="button" class="x" id="sx">إلغاء</button><button type="button" class="ok" id="so">كمّل على واتساب</button></div>
 </div></div>
-<div class="ov" id="productView" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="pdTitle"><h2 id="pdTitle"></h2><div class="pd-meta" id="pdMeta"></div><div class="row"><button type="button" class="x" id="pdClose">إغلاق</button><button type="button" class="ok" id="pdAdd">أضف للسلة</button></div></div></div>
+<div class="ov" id="productView" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="pdTitle"><h2 id="pdTitle"></h2><img class="pd-image" id="pdImage" alt="" hidden><div class="pd-meta" id="pdMeta"></div><div class="row"><button type="button" class="x" id="pdClose">إغلاق</button><button type="button" class="ok" id="pdAdd">أضف للسلة</button></div></div></div>
 <div class="cs" id="cs" hidden><div class="csb" role="dialog" aria-modal="true" aria-labelledby="csh1">
 <div class="csh"><h2 id="csh1">🛒 طلبك</h2><button type="button" class="csx" id="csx" aria-label="إغلاق">✕</button></div>
 <div id="csl"></div><div class="cst" id="cst"></div>
@@ -191,6 +191,7 @@ var P=[
 ["shaan","مرطب شفاه فراولة 5 جم",90],["shaan","سيكا كريم 60 مل",200],["shaan","بدي ميلك ورد تيوليب 300 مل",200],["shaan","كريم مرطب اليدين 60 جم",100],["shaan","جل مرطب 200 جم",170],["shaan","عناية أظافر 4 مل",160],["shaan","بدي ميلك 300 مل",200],["shaan","غسول وجه مضاد أكسدة 250 مل",175],["shaan","كريم تجديد بشرة 120 جم",150],["shaan","ميك اب ريموفر 200 مل",220],
 ["sero","بخاخ نمو شعر 200 مل",265],["sero","بلسم شعر 300 مل",265],["sero","شامبو طبي شعر 300 مل",265],["sero","سيروم شعر 120 مل",295],["sero","ماسك شعر",310],["sero","ليف إن بلسم شعر 200 مل",295],["sero","سيروم الرموش والحواجب",295],
 ["kids","كريم شعر 200 مل",120],["kids","سبراي منعش للكيرلي 250 مل",110],["kids","سبراي فك التشابك",120],["kids","مناديل مبللة 72 منديل",80],["kids","رول أون عطر",85],["kids","صن سكرين لوشن 200 مل",275],["kids","جومي فيتامينات متعددة",190],["kids","جل شعر كيرلي 250 مل",120],["kids","شامبو ميلك شيك فراولة",110],["kids","شامبو تفاح أخضر 300 مل",125],["kids","3 في 1 ميلك شيك فراولة 500 مل",200],["kids","شامبو كيرلي 300 مل",140]];
+var PRODUCT_IMAGES={0:"products/shaan-lip-balm.webp",1:"products/shaan-cica.webp",2:"products/shaan-body-milk-tulip.webp",3:"products/shaan-hand-cream.webp",4:"products/shaan-smoothing-gel.webp",6:"products/shaan-body-milk.webp",7:"products/shaan-facial-cleanser.webp",8:"products/shaan-rejuvenation-cream.webp",9:"products/shaan-makeup-remover.webp",10:"products/sero-hair-spray.webp",11:"products/sero-conditioner.webp",12:"products/sero-shampoo.webp",13:"products/sero-hair-serum.webp",14:"products/sero-hair-mask.webp",15:"products/sero-leave-in-conditioner.webp",16:"products/sero-lash-serum.webp",17:"products/kids-hair-cream.webp",18:"products/kids-curly-refreshing-spray.webp",19:"products/kids-detangling-spray.webp",20:"products/kids-wipes.webp",22:"products/kids-sunscreen.webp",23:"products/kids-gummies.webp",24:"products/kids-curly-gel.webp",26:"products/kids-apple-shampoo.webp",27:"products/kids-strawberry-3-in-1.webp",28:"products/kids-curly-shampoo.webp"};
 var OFF={0:100,1:200,2:250,3:100,4:240,5:160,6:230,7:175,8:175,10:325,11:295,12:295,13:365,14:320,15:345,16:295,17:145,18:140,19:150,20:100,21:110,22:310,23:190,24:160,25:150,26:150,27:230,28:180};
 /* الستوك من شيت التسعير (نفس ترتيب P). null = مفيش رقم في الشيت = بدون حد.
    العميل مابيشوفش حاجة إلا لما الباقي يبقى 10 أو أقل، و0 = خلص. */
@@ -224,17 +225,17 @@ function buildList(){let h="";
 Object.keys(B).forEach(g=>{const b=B[g];
 h+=`<div class="brand"><h2 class="bn" style="background:${b.c}">${b.n}</h2><img src="${b.img}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async" alt="منتجات ${b.n}"></div>`;
 P.forEach((p,i)=>{if(p[0]!==g)return;const out=stk(i)===0,d=out?" disabled":"";
-h+=`<div class="p${out?" off":""}" id="p${i}"><div><div class="n">${esc(p[1])}${badge(i)}</div><div class="pr" id="pr${i}"></div><button type="button" class="more" data-detail="${i}">تفاصيل المنتج</button></div><div class="st"><button type="button" data-m="${i}" aria-label="نقص"${d}>−</button><input type="number" inputmode="numeric" min="0" max="${cap(i)}" data-q="${i}" placeholder="0" aria-label="الكمية: ${esc(p[1])}"${d}><button type="button" data-p="${i}" aria-label="زوّد"${d}>+</button></div></div>`})});
+h+=`<div class="p${out?" off":""}" id="p${i}">`+(PRODUCT_IMAGES[i]?`<img class="product-thumb" src="${PRODUCT_IMAGES[i]}" alt="${esc(p[1])}" loading="lazy" decoding="async">`:"")+`<div class="product-info"><div class="n">${esc(p[1])}${badge(i)}</div><div class="pr" id="pr${i}"></div><button type="button" class="more" data-detail="${i}">تفاصيل المنتج</button></div><div class="st"><button type="button" data-m="${i}" aria-label="نقص"${d}>−</button><input type="number" inputmode="numeric" min="0" max="${cap(i)}" data-q="${i}" placeholder="0" aria-label="الكمية: ${esc(p[1])}"${d}><button type="button" data-p="${i}" aria-label="زوّد"${d}>+</button></div></div>`})});
 $("list").innerHTML=h;
 $("zs").innerHTML=ZONES.map((z,i)=>`<label class="zc"><input type="radio" name="zn" value="${i}"><span><b>${z.t} · ${z.fee} ج</b><small>${z.d}</small></span></label>`).join("")}buildList();
 function renderBundles(){
 $("bundles").innerHTML=BUNDLES.map((c,k)=>{const sum=c.items.reduce((t,i)=>t+P[i][2],0),names=c.items.map(i=>P[i][1]).join(" · "),out=c.items.some(i=>stk(i)===0);
 return'<div class="bundle"><b>'+esc(c.title)+'</b><small>'+esc(names)+'</small><div class="brow"><small>بسعر القائمة: '+f(sum)+' ج'+(out?' · منتج غير متاح حاليًا':'')+'</small><button type="button" data-bundle="'+k+'"'+(out?' disabled':'')+'>ضيف التوليفة</button></div></div>'}).join("")}
 let pdItem=-1;
-function showProduct(i){focusReturn=document.activeElement;const p=P[i],s=stk(i),r=rate(lt());pdItem=i;$("pdTitle").textContent=p[1];
-$("pdMeta").innerHTML='<b>العلامة التجارية:</b> '+esc(B[p[0]].n)+'<br><b>سعر القائمة:</b> '+f(p[2])+' ج<br><b>السعر بخصم السلة الحالي:</b> '+f(Math.round(p[2]*(1-r)))+' ج <small>(خصم السلة قد يتغير حسب إجمالي الطلب)</small><br><b>التوفر:</b> '+(s===0?'<span style="color:#b91c1c">غير متاح حاليًا</span>':s===null?'متاح — الكمية غير محددة':s<=LOW?'متاح · باقي '+s:'متاح')+'<p style="font-size:13px;color:var(--mut)">المكونات وطريقة الاستخدام حسب العبوة. لو محتاج تفاصيل المنتج قبل الشراء، اسألنا على واتساب.</p><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('محتاج تفاصيل عن المنتج: '+p[1])+'" target="_blank" rel="noopener">اسأل عن المنتج</a>';
+function showProduct(i){focusReturn=document.activeElement;const p=P[i],s=stk(i),r=rate(lt());pdItem=i;showOverlayState("product");$("pdTitle").textContent=p[1];
+const pdImage=$("pdImage");pdImage.hidden=!PRODUCT_IMAGES[i];if(PRODUCT_IMAGES[i]){pdImage.src=PRODUCT_IMAGES[i];pdImage.alt=p[1]}else{pdImage.removeAttribute("src");pdImage.alt=""}$ ("pdMeta").innerHTML='<b>العلامة التجارية:</b> '+esc(B[p[0]].n)+'<br><b>سعر القائمة:</b> '+f(p[2])+' ج<br><b>السعر بخصم السلة الحالي:</b> '+f(Math.round(p[2]*(1-r)))+' ج <small>(خصم السلة قد يتغير حسب إجمالي الطلب)</small><br><b>التوفر:</b> '+(s===0?'<span style="color:#b91c1c">غير متاح حاليًا</span>':s===null?'متاح — الكمية غير محددة':s<=LOW?'متاح · باقي '+s:'متاح')+'<p style="font-size:13px;color:var(--mut)">المكونات وطريقة الاستخدام حسب العبوة. لو محتاج تفاصيل المنتج قبل الشراء، اسألنا على واتساب.</p><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('محتاج تفاصيل عن المنتج: '+p[1])+'" target="_blank" rel="noopener">اسأل عن المنتج</a>';
 $("pdAdd").disabled=s===0;$("productView").hidden=false;$("pdClose").focus()}
-function closeProduct(){$("productView").hidden=true;pdItem=-1;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}
+function closeProduct(){dismissOverlay("product")}
 $("pdClose").onclick=closeProduct;$("productView").addEventListener("click",e=>{if(e.target===$("productView"))closeProduct()});
 $("pdAdd").onclick=()=>{if(pdItem>=0){set(pdItem,(Q[pdItem]||0)+1,{u:1});closeProduct()}};
 $ ("feedbackBtn").onclick=()=>{location.href="https://wa.me/"+WA+"?text="+encodeURIComponent("حابب أشارك رأيي عن تجربتي مع المتجر")};
@@ -256,6 +257,12 @@ const inp=document.querySelector('[data-q="'+i+'"]');if(!o.nw||+inp.value!==v)in
 $("p"+i).classList.toggle("on",!!v);ls.set("ord-q",JSON.stringify(Q));render()}
 const cartOpen=()=>!$("cs").hidden;
 let focusReturn=null;
+const overlayStack=[];
+function showOverlayState(name){overlayStack.push(name);history.pushState({...history.state,storeOverlay:name},"",location.href)}
+function hideOverlayView(name){if(name==="cart"){$("cs").hidden=true;document.body.style.overflow=""}else if(name==="product"){$("productView").hidden=true;pdItem=-1}else if(name==="seller")ov.hidden=true;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}
+function dismissOverlay(name){if(history.state&&history.state.storeOverlay===name){history.back();return}const i=overlayStack.lastIndexOf(name);if(i>=0)overlayStack.splice(i,1);hideOverlayView(name)}
+addEventListener("popstate",()=>{const name=overlayStack.pop();if(name)hideOverlayView(name)});
+function closeSeller(){dismissOverlay("seller")}
 function keepFocusIn(dialog,e){if(e.key!=="Tab")return;const nodes=[...dialog.querySelectorAll("button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href],[tabindex]")].filter(x=>x.getAttribute("tabindex")!=="-1"&&x.offsetParent!==null);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
 function render(){
 const ks=Object.keys(Q),L=lt(),r=rate(L),net=netTotal(r),dv=fee();let n=0;ks.forEach(i=>n+=Q[i]);
@@ -292,8 +299,8 @@ try{const s=JSON.parse(ls.get("ord-q")||"{}");Object.keys(s).forEach(i=>P[i]&&se
 
 /* ===== السلة / إتمام الطلب ===== */
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
-function openCart(){focusReturn=document.activeElement;$("cs").hidden=false;document.body.style.overflow="hidden";render();$("csx").focus()}
-function closeAll(){$("cs").hidden=true;$("ov").hidden=true;document.body.style.overflow="";if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}
+function openCart(){focusReturn=document.activeElement;$("cs").hidden=false;showOverlayState("cart");document.body.style.overflow="hidden";render();$("csx").focus()}
+function closeAll(){dismissOverlay("cart")}
 $("cartb").onclick=openCart;
 $("go").onclick=()=>Object.keys(Q).length?openCart():toast("اختار منتج واحد على الأقل");
 $("csx").onclick=$("csc").onclick=closeAll;
@@ -327,17 +334,19 @@ location.href="https://wa.me/"+tel+"?text="+encodeURIComponent(m)}
 
 /* ===== بيع معانا ===== */
 const ov=$("ov");
-$("sellb").onclick=()=>{focusReturn=document.activeElement;ov.hidden=false;$("se").textContent="";$("sn").focus()};
-$("sx").onclick=()=>{ov.hidden=true;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()};
-ov.onclick=e=>{if(e.target===ov){ov.hidden=true;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}};
+$("sellb").onclick=()=>{focusReturn=document.activeElement;ov.hidden=false;showOverlayState("seller");$("se").textContent="";$("sn").focus()};
+$("sx").onclick=closeSeller;
+ov.onclick=e=>{if(e.target===ov)closeSeller()};
 $("so").onclick=()=>{const n=$("sn").value.trim(),p=$("sp").value.trim(),k=$("sk").value.trim();
 if(!n||p.replace(/\D/g,"").length<8||!k){$("se").textContent="اكتب الاسم ورقم التليفون ونوع المنتج";return}
 location.href="https://wa.me/"+WA+"?text="+encodeURIComponent("عايز أعرض منتج معاكم\nالاسم: "+n+"\nالتليفون: "+p+"\nنوع المنتج: "+k)};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("cs").hidden)closeAll();else if(!$("productView").hidden)closeProduct();else if(!ov.hidden){ov.hidden=true;if(focusReturn&&focusReturn.isConnected)focusReturn.focus()}return}if(!$("cs").hidden)keepFocusIn($("cs"),e);else if(!$("productView").hidden)keepFocusIn($("productView"),e);else if(!ov.hidden)keepFocusIn($("ov"),e)});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("cs").hidden)closeAll();else if(!$("productView").hidden)closeProduct();else if(!ov.hidden)closeSeller();return}if(!$("cs").hidden)keepFocusIn($("cs"),e);else if(!$("productView").hidden)keepFocusIn($("productView"),e);else if(!ov.hidden)keepFocusIn($("ov"),e)});
 
 /* ===== المظهر والبحث ===== */
 $("thm").onclick=()=>{const h=document.documentElement,dk=h.getAttribute("data-theme")==="dark"||(!h.hasAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);h.setAttribute("data-theme",dk?"light":"dark")};
 const nz=t=>String(t).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u0652]/g,"").trim();
+function oneEditAway(a,b){const x=Array.from(a),y=Array.from(b);if(Math.abs(x.length-y.length)>1)return false;let i=0,j=0,edits=0;while(i<x.length&&j<y.length){if(x[i]===y[j]){i++;j++;continue}if(++edits>1)return false;if(x.length===y.length){i++;j++}else if(x.length>y.length)i++;else j++}return edits+(i<x.length||j<y.length?1:0)<=1}
+function queryMatches(text,query){const words=text.split(/\s+/),terms=query.split(/\s+/).filter(Boolean);return terms.every(term=>words.some(word=>word.includes(term)||(term.length>=4&&oneEditAway(term,word))))}
 let br="all";
 const CATS={face:{n:"الوجه",i:[0,1,7,8,9]},hair:{n:"الشعر",i:[10,11,12,13,14,15,16,17,18,19,24,25,26,28]},body:{n:"الجسم",i:[2,3,4,5,6,20,21,27]},kids:{n:"الأطفال",i:[17,18,19,20,21,22,23,24,25,26,27,28]},vitamins:{n:"الفيتامينات",i:[23]}};
 let cat="all";
@@ -346,7 +355,7 @@ $("categoryChips").innerHTML='<button type="button" data-cat="all" class="on">ك
 function ap(){const q=nz($("q").value),els=$("list").children;let any=false,vis=false,hd=null;
 for(const e of els){
 if(e.classList.contains("brand")){if(hd)hd.style.display=vis?"":"none";hd=e;vis=false;continue}
-const id=+e.id.slice(1),inCat=cat==="all"||CATS[cat].i.includes(id),ok=(br==="all"||P[id][0]===br)&&inCat&&(!q||nz(P[id][1]+" "+B[P[id][0]].n+" "+(Object.keys(CATS).filter(k=>CATS[k].i.includes(id)).map(k=>CATS[k].n).join(" "))).includes(q));
+const id=+e.id.slice(1),inCat=cat==="all"||CATS[cat].i.includes(id),ok=(br==="all"||P[id][0]===br)&&inCat&&(!q||queryMatches(nz(P[id][1]+" "+B[P[id][0]].n+" "+(Object.keys(CATS).filter(k=>CATS[k].i.includes(id)).map(k=>CATS[k].n).join(" "))),q));
 e.style.display=ok?"":"none";if(ok)vis=any=true}
 if(hd)hd.style.display=vis?"":"none";$("nr").hidden=any}
 $("q").addEventListener("input",()=>{$("clrq").classList.toggle("show",!!$("q").value);ap()});
