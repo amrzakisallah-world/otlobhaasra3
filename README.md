@@ -1,13 +1,45 @@
-# WhatsApp Order Page
+# OtlobhaAsra3
 
-A single-page, Arabic (RTL) product order form. Customers pick quantities from three product lines, see tiered discounts (20% / 25% at 1,000 EGP / 30% at 2,000 EGP) applied live, enter their details, and send the finished order as a pre-filled WhatsApp message.
+متجر عربي RTL لمنتجات العناية، يعمل كواجهة ثابتة على Netlify مع Worker لإدارة الأسعار والمخزون والطلبات.
 
-## Tech
-- Plain HTML, CSS and vanilla JavaScript in one file (`public/index.html`); brand images are embedded inline.
-- Hosted on Netlify as a static site (no build step).
+## مكونات المشروع
 
-## Run locally
-Open `public/index.html` in a browser, or run `netlify dev` from the project root.
+- `public/index.html`: كتالوج المنتجات، البحث، السلة، حساب الخصم، وبدء الطلب على WhatsApp.
+- `public/admin.html`: إدارة الطلبات والمخزون والأسعار ورسوم التوصيل.
+- `public/shipping.html` و`public/returns.html` و`public/privacy.html`: مسودات سياسات المتجر المخصصة، مرتبطة من الواجهة ونموذج الطلب.
+- `worker.js`: واجهة API وحساب الأسعار والرسوم والتحقق من الطلبات.
+- SQLite Durable Object (`StoreCoordinator`): مصدر الحقيقة للإعدادات وسجلات الطلبات والمخزون؛ تخزينه قوي الاتساق وتحديثاته الحرجة ذرّية ومتسلسلة.
+- Cloudflare KV (`DB`): ترحيل البيانات القديمة إلى التخزين الجديد، وحدّ محاولات الطلبات والإدارة.
+- `netlify.toml`: نشر `public/` وتمرير `/api/*` إلى Worker.
 
-## Seller links
-Add `#a`, `#b` or `#c` to the URL to route orders to a specific seller's WhatsApp number (defaults to `a`). Numbers are set in the `SELLERS` object in the script.
+## النشر
+
+1. تأكد أن Worker مربوط بمساحة KV ذات المعرّف الموجود في `wrangler.jsonc`، أو حدّث المعرّف ليتوافق مع حساب Cloudflare المستهدف.
+2. عيّن كلمة مرور الإدارة كسرّ في Cloudflare: `npx wrangler secret put ADMIN_PASSWORD`.
+3. انشر Worker من جذر المشروع باستخدام `npx wrangler deploy`. إعداد `StoreCoordinator` ينشئ Durable Object جديدًا عبر migration SQLite. عند أول طلب API، تُنقل إعدادات المتجر والطلبات القديمة من KV إلى تخزين Durable Object قبل معالجة الطلب. قد تنطبق رسوم Cloudflare بحسب خطة الحساب واستخدامه.
+4. انشر المشروع على Netlify من جذر المستودع. إعداد `/api/*` في `netlify.toml` يمرر الطلبات إلى `https://otlobhaasra3.amrzakisallah.workers.dev`. إذا تغير عنوان Worker، حدّثه في الملف قبل نشر Netlify.
+5. افتح `/admin.html` على نطاق Netlify، وسجّل الدخول بكلمة المرور التي ضبطتها. كلمة المرور تبقى في `sessionStorage` حتى إغلاق جلسة المتصفح.
+
+## الطلبات والمخزون
+
+- الخادم يعيد حساب الخصم والإجمالي ورسوم التوصيل من الأسعار والإعدادات المحفوظة؛ لا يعتمد قيمة الرسوم التي يرسلها المتصفح.
+- الطلب يحجز الكمية عند تسجيله لمدة 30 دقيقة. إلغاء الطلب أو انتهاء المهلة يعيد الكمية للمخزون. التأكيد يثبت الطلب ويلغي المهلة، والتسليم لا يخصم الكمية مرة أخرى.
+- كل طلب يحصل على رقم مرجعي من الخادم. تستخدم الواجهة معرّفًا ثابتًا لإعادة المحاولة دون إنشاء نسخة مكررة من الطلب نفسه.
+- عند تعذر الاتصال بالخادم، تعرض الصفحة تنبيهًا قبل فتح WhatsApp. في هذه الحالة قد لا يظهر الطلب في لوحة الإدارة، ويجب تسجيله يدويًا.
+- درجات الخصم 20% / 25% / 30%، بحسب إجمالي الأسعار قبل الخصم. قاعدة تقريب سعر القطعة هي نفسها في السلة ورسالة WhatsApp والفاتورة.
+- رسوم التوصيل قابلة للتعديل من لوحة الإدارة، ويُرسل الاختيار كمنطقة ويحسب الخادم رسمها.
+- روابط `#a` و`#b` و`#c` تستخدم حاليًا رقم WhatsApp نفسه. أرقام البائعين غير موزعة حتى يتم تزويد المشروع بأرقام مختلفة.
+
+## التطوير المحلي
+
+- افتح `public/index.html` لمعاينة الواجهة فقط؛ اتصال API يحتاج Worker وKV وDurable Object منشورين.
+- للتطوير المتكامل استخدم `npx wrangler dev` ثم وجّه Netlify Dev أو المتصفح إلى Worker المحلي حسب إعدادات بيئتك.
+- لا تضع `ADMIN_PASSWORD` في ملفات المشروع أو واجهة المتجر. استخدم أسرار Cloudflare.
+
+## ملاحظات تشغيلية
+
+- سجلات الطلبات تحتوي بيانات شخصية للعميل؛ قيّد الوصول إلى `/admin.html` وفعّل نسخًا احتياطية لتخزين Durable Object. تبقى بيانات KV القديمة بعد الترحيل كنسخة احتياطية؛ احذفها من Cloudflare بعد التحقق من سلامة النقل وسياسة الاحتفاظ.
+- صفحات السياسات مسودات تشغيلية وليست مراجعة قانونية؛ راجعها مع مختص قبل اعتمادها النهائي، وحدّث وصف الخصوصية إذا تغيرت الخدمات أو طريقة معالجة البيانات.
+- لوحة الإدارة تعرض كل صفحات الطلبات بدل الاقتصار على أول 1000 سجل.
+- لا يُعد بيان الطلبية فاتورة ضريبية.
+
