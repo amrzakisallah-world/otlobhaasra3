@@ -448,4 +448,3 @@ export default {
     return coordinator.fetch(request);
   },
 };
-

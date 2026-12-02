@@ -11,4 +11,3 @@
 - Customer orders are recorded by the Worker before opening WhatsApp. Server-side code owns order IDs, totals, fees, validation, and 30-minute inventory reservations; confirm to keep a reservation or cancel/expire to release it.
 - Never put `ADMIN_PASSWORD` or other secrets in source files. Set it as a Cloudflare Worker secret.
 - `otlobhaasra3-update.zip` is a distributable snapshot; regenerate it from the current project files when updating the app.
-
